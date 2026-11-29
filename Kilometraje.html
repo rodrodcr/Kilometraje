@@ -1,0 +1,1253 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F7F9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Kilometra">
+<title>Kilometra — Tu rotación de tenis</title>
+<link rel="icon" id="app-icon">
+<link rel="apple-touch-icon" id="touch-icon">
+<link rel="manifest" id="app-manifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;650;700;750;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.17/dist/index.global.js" integrity="sha384-rTeakyDSnM/oJarj5FPq/xPLt7Iu6UBZd++da42+cyY8b1mP+U472v6kLpgJkLHc" crossorigin="anonymous"></script>
+<!-- Xcode: add this HTML to Copy Bundle Resources. In a SwiftUI UIViewRepresentable,
+     create a WKWebView with the default persistent website data store and load
+     Bundle.main.url(forResource: "Kilometra_v5", withExtension: "html") using
+     loadFileURL(url, allowingReadAccessTo: url). Use a WKNavigationDelegate to
+     handle downloads via WKDownloadDelegate and expose the exported file with
+     the iOS share sheet. Direct Strava fetch depends on the web origin and CORS. -->
+<style>
+:root{--bg:#f6f7f9;--white:#fff;--ink:#0f172a;--dark:#111827;--muted:#58677d;--line:#e2e8f0;--mint:#0d9488;--deep:#08685e;--soft:#e9f7f3;--amber:#945107;--clay:#a23d30;--serif:"DM Serif Display",Georgia,serif;--mono:"JetBrains Mono",monospace;--shadow:0 8px 30px rgba(15,23,42,.02)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.57}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+button{color:inherit}
+h1,h2,h3,p{margin:0}
+svg{display:block}
+[hidden]{display:none!important}
+.skip{position:fixed;left:12px;top:-60px;z-index:20;background:white;padding:12px}
+.skip:focus{top:8px}
+.icon{width:19px;height:19px;flex:none;display:inline-block;vertical-align:middle}
+.shell{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100dvh}
+.sidebar{background:#fff;border-right:1px solid var(--line);position:sticky;top:0;height:100dvh;padding:30px 19px 22px;display:flex;flex-direction:column;z-index:3}
+.brand{display:flex;align-items:center;gap:11px;padding:0 7px;min-height:44px}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:#102e2e;color:#a4e1d2;display:grid;place-items:center;flex:none}
+.brand-mark .icon{width:25px;height:25px}
+.brand-title{font:28px/1 var(--serif);letter-spacing:-.065rem}
+.side-nav{margin-top:49px;display:grid;gap:5px}
+.nav-button{display:flex;align-items:center;gap:11px;border:0;background:transparent;border-radius:9px;padding:11px 13px;min-height:44px;text-align:left;color:var(--muted);font-weight:650}
+.nav-button:hover{background:var(--bg);color:var(--ink)}
+.nav-button[aria-current=page]{background:var(--soft);color:var(--deep)}
+.side-bottom{margin-top:auto;padding:0 8px;color:var(--muted);font-size:11px;display:flex;gap:8px;align-items:center}
+.dot{width:7px;height:7px;display:inline-block;border-radius:50%;background:var(--mint);flex:none}
+.workspace{width:100%;max-width:1448px;margin:auto;padding:26px clamp(27px,4vw,64px) 45px;min-width:0;align-self:start}
+.topbar,.section-head,.card-head,.metrics-foot,.row-actions,.sheet-head,.history-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.topbar{margin-bottom:23px;min-height:43px}
+.top-date{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;font-weight:650}
+.top-actions,.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.mobile-brand,.mobile-nav{display:none}
+.btn,.icon-button{border:1px solid var(--line);background:#fff;min-height:42px;padding:0 13px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:750;text-decoration:none}
+.btn:hover,.icon-button:hover{background:#f1f5f9}
+.btn.primary{background:var(--dark);border-color:var(--dark);color:white}
+.btn.primary:hover,.fab:hover{background:#24334b}
+.btn.soft{background:var(--soft);border-color:#c6e9df;color:var(--deep)}
+.btn.danger{color:var(--clay)}
+.icon-button{width:42px;padding:0;flex:none}
+.hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid #dce9e6;border-radius:22px;background:linear-gradient(108deg,#fff 15%,#f4faf8 64%,#e8f5ef 100%);padding:31px 32px 27px;box-shadow:var(--shadow)}
+.contours{position:absolute;inset:0 0 0 auto;width:56%;height:100%;color:#398b78;opacity:.25;z-index:-1}
+.hero h1{font:clamp(45px,5.1vw,76px)/.99 var(--serif);letter-spacing:-.052em;margin-bottom:9px}
+.hero p{color:var(--muted);font-size:13px}
+.hero-stats{display:flex;align-items:start;gap:clamp(17px,3.8vw,58px);margin-top:26px}
+.hero-stat+.hero-stat{padding-left:clamp(15px,3vw,40px);border-left:1px solid #d8e7e1}
+.stat-label{display:block;font-size:10px;letter-spacing:.09em;color:var(--muted);font-weight:750;text-transform:uppercase}
+.stat-number{display:block;font:34px/1.12 var(--serif);letter-spacing:-.04em;margin-top:4px;white-space:nowrap}
+.stat-count{font:700 27px/1.4 Inter,sans-serif;letter-spacing:-.07em}
+.stat-number small,.mileage small{font:650 12px Inter,sans-serif;color:var(--muted);letter-spacing:0}
+.section{margin-top:27px}
+.section-head{margin-bottom:13px}
+.section-head h1,.section-head h2{font-size:21px;letter-spacing:-.04em}
+.count-tag{display:inline-grid;place-items:center;font:600 10px var(--mono);min-width:23px;height:23px;border-radius:7px;background:#e9eef2;color:var(--muted);margin-left:6px;vertical-align:3px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card,.surface{min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.card{overflow:hidden}
+.card-head{padding:16px 17px 0;align-items:start}
+.brand-label{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.11em;font-weight:800;overflow-wrap:anywhere}
+.card h3{font-size:21px;line-height:1.17;margin-top:4px;letter-spacing:-.045em;overflow-wrap:anywhere}
+.nickname{font-size:11px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.card-art{position:relative;height:116px;overflow:hidden;display:grid;place-items:center;margin:0 15px;border-bottom:1px solid #eef1f4;background:radial-gradient(ellipse at 50% 70%,var(--art,#e5f2ef),transparent 66%)}
+.card-art>svg{width:min(74%,270px);height:113px;overflow:visible}
+.card-art img{height:108px;max-width:90%;object-fit:contain;border-radius:10px}
+.card-metrics{padding:12px 17px 15px}
+.metrics-top{display:flex;justify-content:space-between;align-items:end;gap:8px}
+.mileage{font:37px/.97 var(--serif);letter-spacing:-.05em;white-space:nowrap}
+.mileage small{font-size:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:999px;font-size:10px;font-weight:750;line-height:1.2}
+.pill .dot{width:5px;height:5px;background:currentColor}
+.good{--tone:var(--mint);background:var(--soft);color:var(--deep)}
+.medium{--tone:#c48225;background:#fff1d9;color:var(--amber)}
+.high{--tone:#bc5a48;background:#fbece7;color:var(--clay)}
+.track{height:4px;border-radius:8px;background:#e9eef2;position:relative;margin:12px 0 7px;overflow:hidden}
+.fill{height:100%;border-radius:inherit;background:var(--tone)}
+.marker{position:absolute;inset:0 auto 0 70%;width:1px;background:#64748b90}
+.marker:last-child{left:90%}
+.metrics-foot{font-size:11px;color:var(--muted)}
+.mono{font-family:var(--mono);font-size:10px;font-weight:500}
+.history-row{padding:10px 14px;min-height:61px}
+.history-row+.history-row{border-top:1px solid #edf0f4}
+.session-main{display:flex;gap:11px;align-items:center;min-width:0;flex:1}
+.session-icon{width:36px;height:36px;border-radius:9px;background:#eef5f4;color:var(--deep);display:grid;place-items:center;flex:none}
+.session-title{font-size:12px;font-weight:750;overflow-wrap:anywhere}
+.session-meta{color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.session-distance{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.terrain-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.terrain-total{padding:8px;border:1px solid var(--line);border-radius:9px;min-width:0}
+.terrain-total span{display:block;font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+.terrain-total strong{font-size:12px;overflow-wrap:anywhere}
+.flat{border:0;background:transparent;padding:6px;font-size:12px;color:var(--deep);font-weight:800;display:inline-flex;align-items:center;gap:4px;min-height:36px}
+.flat:hover{text-decoration:underline}
+.empty{padding:23px;color:var(--muted)}
+.empty p{margin-bottom:8px}
+.fab{display:none}
+.page-title{font-size:28px!important;letter-spacing:-.05em}
+.page-copy{color:var(--muted);font-size:13px;margin-top:4px}
+.settings{padding:19px;max-width:650px;display:grid;gap:11px}
+.settings h2,.sheet h3{font-size:15px;letter-spacing:-.02em}
+.settings p,.hint{color:var(--muted);font-size:12px}
+.settings-divider{border:0;border-top:1px solid var(--line);width:100%;margin:4px 0}
+dialog{border:1px solid var(--line);border-radius:20px;background:#fff;width:min(525px,calc(100% - 30px));max-height:calc(100dvh - 32px);padding:0;color:var(--ink);box-shadow:0 16px 72px #0f172a22}
+dialog[open]{animation:enter .2s ease-out}
+dialog::backdrop{background:#0f172a58;backdrop-filter:blur(5px)}
+.sheet{padding:19px 21px 21px}
+.sheet-head{position:sticky;top:0;background:white;z-index:1;margin:-19px -21px 14px;padding:15px 21px 10px;border-bottom:1px solid #eef1f4}
+.sheet-head h2{font-size:20px;letter-spacing:-.04em}
+.sheet .actions{margin-top:13px}
+.sheet form{display:grid;gap:12px}
+.field{display:grid;gap:5px;font-size:11px;font-weight:750;color:var(--muted);min-width:0}
+.field input:not([type=radio]),.field select,.field textarea,.picker{width:100%;min-height:42px;border:1px solid var(--line);border-radius:9px;background:#fafbfc;padding:8px 10px;color:var(--ink);font-size:16px}
+.field input[type=color]{padding:4px;cursor:pointer}
+.field input[type=file]{font-size:12px}
+.field textarea{min-height:64px;resize:vertical}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field .distance-input{font-family:var(--serif)!important;font-size:35px!important;line-height:1.05}
+fieldset{padding:0;border:0;margin:0;min-width:0}
+legend{font-size:11px;font-weight:750;color:var(--muted);margin-bottom:6px}
+.choices{display:flex;gap:7px;flex-wrap:wrap}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice span{display:inline-flex;align-items:center;min-height:40px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);font-size:12px;font-weight:650;cursor:pointer}
+.choice input:checked+span{background:var(--soft);color:var(--deep);border-color:#a6dacf}
+.choice input:focus-visible+span{outline:2px solid var(--mint);outline-offset:2px}
+.photo-preview{display:grid;place-items:center;background:#f6f8fa;border-radius:10px;height:102px}
+.photo-preview svg,.photo-preview img{height:97px;width:210px;max-width:100%;object-fit:contain}
+.drop{border:1px dashed #7aaea3;border-radius:12px;background:#f3faf7;padding:20px;text-align:center;cursor:pointer;color:var(--deep);font-weight:750;margin:10px 0;display:block}
+.drop.dragging{background:#dcf1eb}
+.drop small{display:block;font-weight:500;margin-top:4px}
+.import-list{display:grid;gap:7px;margin-top:12px}
+.import-item{border:1px solid var(--line);border-radius:9px;padding:8px;display:flex;gap:9px;align-items:center;justify-content:space-between}
+.import-item>div{min-width:0;overflow-wrap:anywhere}
+.error{color:var(--clay);font-size:12px}
+.notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:10;background:#142c2c;color:#fff;padding:11px 16px;border-radius:10px;font-size:12px;max-width:calc(100% - 26px);width:max-content;box-shadow:var(--shadow)}
+@keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:1500px){.card-art{height:137px}.card-art>svg{height:132px}}
+@media(max-width:1050px){.shell{grid-template-columns:184px minmax(0,1fr)}.sidebar{padding-inline:13px}.workspace{padding-inline:26px}}
+@media(max-width:770px){
+.shell{display:block}.sidebar,.top-date{display:none}.workspace{padding:12px 15px calc(116px + env(safe-area-inset-bottom))}
+.mobile-brand{display:flex;padding:0}.mobile-brand .brand-title{font-size:25px}.mobile-brand .brand-mark{width:33px;height:33px}
+.topbar{margin-bottom:12px}.topbar .btn{padding:0 9px}.topbar .top-activity{display:none}
+.hero{padding:23px 17px 18px;border-radius:16px}.hero h1{font-size:clamp(35px,10vw,57px)}.hero p{font-size:11px}
+.hero-stats{gap:11px;margin-top:20px}.hero-stat+.hero-stat{padding-left:11px}.stat-label{font-size:8px}.stat-number{font-size:27px}.stat-count{font-size:23px}
+.mobile-nav{display:flex;position:fixed;inset:auto 0 0;z-index:3;background:#fffffffa;border-top:1px solid var(--line);padding:4px 7px calc(5px + env(safe-area-inset-bottom));justify-content:space-around}
+.mobile-nav .nav-button{flex:1;flex-direction:column;justify-content:center;gap:2px;font-size:10px;padding:4px 2px}
+.fab{display:grid;place-items:center;position:fixed;right:16px;bottom:calc(67px + env(safe-area-inset-bottom));width:55px;height:55px;border-radius:17px;background:var(--dark);color:#fff;border:0;box-shadow:0 8px 25px #0f172a21;z-index:2}
+.fab .icon{width:26px;height:26px}.notice{bottom:calc(70px + env(safe-area-inset-bottom))}
+dialog{margin:auto 0 0;width:100%;max-width:none;border-radius:24px 24px 0 0;max-height:93dvh;padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(max-width:500px){.cards{grid-template-columns:1fr;gap:11px}.card-art{height:106px}.card-art>svg{height:103px}.section{margin-top:22px}.section-head h2{font-size:19px}.top-actions{gap:5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+.workspace:has(#progress-heading){margin-block:0}
+.progress-page{width:100%;max-width:990px;margin-inline:auto}
+.progress-heading{margin:3px 0 15px}
+.progress-toolbar{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px}
+.progress-toolbar .btn{min-height:44px;font-size:13px;border-radius:11px}
+.progress-toolbar .icon{width:16px;height:16px}
+.progress-toolbar #progress-date .icon:last-child{width:13px;height:13px;color:var(--muted)}
+.progress-count{display:inline-grid;place-items:center;min-width:21px;height:21px;padding-inline:4px;border-radius:6px;background:#e9f4f1;color:var(--deep);font-size:11px}
+.progress-card{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:14px;align-items:start}
+.dial-card{min-width:0;border-radius:22px;padding:15px 16px 13px;color:#f5fbff;background:radial-gradient(ellipse at 48% 34%,#173b42 0%,#11292f 43%,#101c29 90%);border:1px solid #243d47;box-shadow:0 9px 25px #10273015}
+.dial-card h2{font-size:13px;font-weight:650;color:#d8e9eb;letter-spacing:.015em}
+.dial-stage{position:relative;margin:1px auto -2px;width:min(100%,355px);aspect-ratio:320/260}
+.dial-stage svg{width:100%;height:100%;display:block;overflow:visible}
+.dial-scale-mark{stroke:#8eaeaf;opacity:.29;stroke-width:1;stroke-linecap:round}
+.dial-track,.dial-fill,.dial-hit{fill:none;stroke-linecap:round}
+.dial-track{stroke:#d1edee;stroke-opacity:.15;stroke-width:6}
+.dial-fill{stroke:var(--dial-color);stroke-width:6;opacity:.69;transition:opacity .2s ease,stroke-width .2s ease}
+.dial-ring.is-selected .dial-fill{stroke-width:8;opacity:1}
+.dial-hit{stroke:transparent;stroke-width:12;cursor:pointer}
+.dial-center{position:absolute;left:50%;top:53.46%;transform:translate(-50%,-50%);width:43%;pointer-events:none;text-align:center}
+.dial-reading{color:var(--dial-color);font-size:clamp(27px,9vw,43px);font-weight:750;line-height:1.02;letter-spacing:-.065em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dial-reading.is-long{font-size:clamp(15px,4.2vw,24px);letter-spacing:-.045em}
+.dial-reading small{font-size:.35em;font-weight:650;letter-spacing:0}
+.dial-center-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere;color:#eef7f7;margin:6px auto 0;font-size:11px;line-height:1.23;max-width:149px}
+.dial-footer{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap}
+.dial-footer .dial-range{color:#a9c6c9;font-size:10px;font-variant-numeric:tabular-nums}
+.dial-detail{color:#f1f9fa;border:1px solid #b7e1dd35;background:#d7fffc0a;border-radius:8px;padding:6px 8px;min-height:34px;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700}
+.dial-detail:hover{background:#d7fffc20}
+.dial-detail .icon{width:13px;height:13px}
+.dial-picker{margin:0;padding:0;list-style:none;display:grid;gap:7px;min-width:0}
+.dial-choice{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:11px;align-items:center;text-align:left;width:100%;min-height:49px;padding:9px 12px;border-radius:12px;background:#fff;border:1px solid #e4ebf0;color:var(--ink)}
+.dial-choice[aria-pressed=true]{border-color:var(--dial-ink);background:#eff7f6;background:color-mix(in srgb,var(--dial-ink) 7%,white)}
+.dial-swatch{width:8px;height:8px;border-radius:50%;background:var(--dial-ink)}
+.dial-name{font-weight:700;font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.dial-value{font-weight:750;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dial-value small{font-size:10px;font-weight:600;color:var(--muted)}
+@media(max-width:760px){.progress-card{grid-template-columns:minmax(0,1fr);gap:10px}.dial-card{border-radius:19px}}
+@media(max-width:500px){.progress-heading{margin-bottom:15px}.dial-card{padding-inline:13px}}
+@media(prefers-reduced-motion:reduce){.dial-fill{transition:none}}
+.progress-scale{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums;margin-top:2px}
+.progress-filter-shortcuts{display:flex;gap:15px}
+.progress-filter-shortcuts .flat{padding-inline:0}
+.progress-filter-list{border-bottom:1px solid #eef2f5}
+.progress-option{display:flex;align-items:center;gap:11px;padding:9px 0;border-top:1px solid #eef2f5;min-height:46px;cursor:pointer}
+.progress-option input{width:17px;height:17px;margin:0;accent-color:var(--deep);flex:none}
+.progress-option span{display:grid;gap:1px;overflow-wrap:anywhere;min-width:0}
+.progress-option small{color:var(--muted);font-size:11px}
+.progress-detail-total{font-size:29px;font-weight:750;letter-spacing:-.045em;margin:2px 0 4px;font-variant-numeric:tabular-nums}
+.progress-timeline{width:100%;height:130px;overflow:visible;margin-top:6px}
+.progress-timeline-line,.progress-timeline-grid{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.progress-timeline-line{stroke:#0c8274}
+.progress-timeline circle{fill:#0c8274}
+.progress-timeline-grid{stroke:#edf2f3;stroke-width:1}
+.btn.solid-danger{background:#a23d30;border-color:#a23d30;color:white}
+.btn.solid-danger:hover{background:#833326}
+.shoe-delete{border-top:1px solid var(--line);margin-top:16px;padding-top:7px}
+.shoe-delete .flat{color:var(--clay);min-height:42px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<div class="shell">
+  <aside class="sidebar"><div class="brand" id="desktop-brand"></div><nav class="side-nav" aria-label="Navegación principal" id="desktop-nav"></nav><div class="side-bottom" id="storage-indicator"><span class="dot"></span> Datos en este dispositivo</div></aside>
+  <main class="workspace" id="main" tabindex="-1">
+    <header class="topbar">
+      <div class="top-date" id="today-label"></div><div class="brand mobile-brand" id="mobile-brand"></div>
+      <div class="top-actions" id="toolbar"></div>
+    </header>
+    <div id="content"></div>
+  </main>
+</div>
+<nav id="mobile-nav" class="mobile-nav" aria-label="Navegación móvil"></nav>
+<button type="button" class="fab" data-action="manual" aria-label="Registrar sesión" id="fab"></button>
+<dialog id="dialog" aria-labelledby="sheet-title"><div id="sheet-content" class="sheet"></div></dialog>
+<div id="notice" class="notice" role="status" hidden></div>
+<script>
+"use strict";
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const content = $("#content");
+const dialog = $("#dialog");
+const sheet = $("#sheet-content");
+const STORAGE = "kilometra.v1";
+const terrainNames = ["Asfalto", "Trail", "Cinta/Gimnasio"];
+const sourceNames = {manual:"Manual", strava:"Strava", gpx:"GPX", tcx:"TCX"};
+const icons = {
+  brand:'<path d="M3 17h5l5-10h3l-5 10h4l4-7h2M3 12h4"/>',
+  garage:'<path d="M3 10 12 4l9 6v10H3zM7 20v-7h10v7M7 16h10"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  filter:'<path d="M4 7h16M7 12h10m-7 5h4"/>',
+  progress:'<path d="M4 4v16h16M7 15l4-4 3 2 5-6m-4 0h4v4"/>',
+  history:'<path d="M3 12a9 9 0 1 1 2.6 6.4M3 4v8h7m2-5v5l3 2"/>',
+  trophy:'<path d="M8 20h8m-4-5v5M7 4h10v6a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3m10-5h3v2a3 3 0 0 1-3 3"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.4-2 .9L5 5.7 3.5 8.3 5 10v2l-1.5 1.7L5 16.3l2.4-.6 2 .9.6 2.4h4l.6-2.4 2-.9 2.4.6 1.5-2.6L19 12v-2l1.5-1.7L19 5.7l-2.4.6-2-.9L14 3z"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  arrow:'<path d="m9 5 7 7-7 7"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>',
+  upload:'<path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/>',
+  calendar:'<rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 11h16"/>',
+  road:'<path d="M6 20 9 4m9 16L15 4m-3 1v3m0 3v2m0 3v3"/>',
+  trail:'<path d="m2 19 7-13 4 7 3-5 6 11H2zm5-9 2 2 2-2"/>',
+  gym:'<path d="M3 10v4m3-6v8m12-8v8m3-6v4M6 12h12"/>',
+  strava:'<path d="m4 14 6-10 6 10h-4l-2-4-2 4zm9 1 3 5 4-6h-3l-1 2-1-1z"/>',
+  trash:'<path d="M4 7h16m-14 0 1 13h10l1-13M9 7V4h6v3m-5 4v5m4-5v5"/>',
+  edit:'<path d="m4 16 11-11 4 4L8 20H4zm9-9 4 4"/>'
+};
+const icon = (name) => '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[name]+'</svg>';
+const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const number = new Intl.NumberFormat("es-CR", {maximumFractionDigits:3});
+const km = (meters) => number.format(meters / 1000);
+const fixedPercent = new Intl.NumberFormat("es-CR", {maximumFractionDigits:1, minimumFractionDigits:1});
+const shortDate = new Intl.DateTimeFormat("es-CR", {day:"numeric",month:"short",year:"numeric"});
+const fullDate = new Intl.DateTimeFormat("es-CR", {weekday:"long",day:"numeric",month:"long"});
+const localDay = (date = new Date()) => {
+  const offset = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+  return offset.toISOString().slice(0, 10);
+};
+const daysAgo = (days) => {
+  const date = new Date();
+  date.setDate(date.getDate() - days);
+  return localDay(date);
+};
+const displayDate = (day) => shortDate.format(new Date(day + "T12:00:00"));
+const id = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+const title = (shoe) => shoe.brand + " " + shoe.model;
+const actionButton = (label, action, symbol, cls = "", extra = "") => '<button type="button" class="btn '+cls+'" data-action="'+action+'" '+extra+'>'+(symbol ? icon(symbol) : "")+label+'</button>';
+const photosPattern = /^data:image\/(?:jpeg|png|webp);base64,[a-z0-9+/=]+$/i;
+const validColor = (color) => typeof color === "string" && /^#[0-9a-f]{6}$/i.test(color);
+const validDay = (value) => {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(value + "T12:00:00Z");
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0,10) === value;
+};
+const isMeters = (value) => Number.isSafeInteger(value) && value >= 0 && value <= 1000000000;
+const toMeters = (value) => {
+  const cleaned = String(value ?? "").trim();
+  if (!/^(?:\d+(?:[.,]\d{1,3})?|[.,]\d{1,3})$/.test(cleaned)) return NaN;
+  return Math.round(Number(cleaned.replace(",", ".")) * 1000);
+};
+const scaleInput = (meters) => String(meters / 1000);
+function seed() {
+  return {version:1, demo:true, shoes:[
+    {id:"nike",brand:"Nike",model:"Alphafly 3",nickname:"Prototype",limit:600000,initial:390000,style:"racing",color:"#367c72",retired:false,photo:""},
+    {id:"hoka",brand:"Hoka",model:"Speedgoat 6",nickname:"Oat Milk / Barley",limit:800000,initial:592000,style:"trail",color:"#ad7044",retired:false,photo:""},
+    {id:"asics",brand:"ASICS",model:"Novablast 3",nickname:"Black / Pure Silver",limit:800000,initial:806000,style:"daily",color:"#535b75",retired:true,photo:""}
+  ], sessions:[
+    {id:"demo1",shoe:"nike",meters:12500,date:daysAgo(1),terrain:"Asfalto",notes:"Rodaje suave",source:"manual",ref:""},
+    {id:"demo2",shoe:"hoka",meters:16200,date:daysAgo(3),terrain:"Trail",notes:"Sendero de montaña",source:"manual",ref:""},
+    {id:"demo3",shoe:"nike",meters:10000,date:daysAgo(5),terrain:"Asfalto",notes:"Ritmo controlado",source:"manual",ref:""},
+    {id:"demo4",shoe:"asics",meters:15000,date:daysAgo(12),terrain:"Asfalto",notes:"Última salida",source:"manual",ref:""}
+  ]};
+}
+function validateBackup(data) {
+  if (!data || data.version !== 1 || !Array.isArray(data.shoes) || !Array.isArray(data.sessions)) throw Error("El archivo no tiene el formato de respaldo de Kilometra.");
+  const validText = (value, max, required = false) => typeof value === "string" && value.length <= max && (!required || value.trim().length > 0);
+  const shoeIds = new Set();
+  const sessionIds = new Set();
+  const refs = new Set();
+  const shoes = data.shoes.map(({id,brand,model,nickname,limit,initial,style,color,retired,photo}) => {
+    if (!validText(id,100,true) || shoeIds.has(id) || !validText(brand,40,true) || !validText(model,65,true) ||
+        !validText(nickname,65) || !isMeters(limit) || !limit || !isMeters(initial) ||
+        !["racing","trail","daily"].includes(style) || !validColor(color) || typeof retired !== "boolean" ||
+        !(photo === "" || (validText(photo,350000) && photosPattern.test(photo)))) throw Error("Hay un par de tenis con datos inválidos.");
+    shoeIds.add(id);
+    return {id,brand,model,nickname,limit,initial,style,color,retired,photo};
+  });
+  const sessions = data.sessions.map(({id,shoe,meters,date,terrain,notes,source,ref}) => {
+    if (!validText(id,100,true) || sessionIds.has(id) || !shoeIds.has(shoe) || !isMeters(meters) || !meters ||
+        !validDay(date) || !terrainNames.includes(terrain) || !validText(notes,400) ||
+        !Object.hasOwn(sourceNames,source) || !validText(ref,120,source !== "manual") ||
+        (source === "manual" && ref) || (ref && refs.has(ref))) throw Error("Hay una sesión inválida, duplicada o sin un par asociado.");
+    sessionIds.add(id);
+    if (ref) refs.add(ref);
+    return {id,shoe,meters,date,terrain,notes,source,ref};
+  });
+  return {version:1,demo:data.demo === true,shoes,sessions};
+}
+let state;
+let storageError = "";
+try {
+  const saved = localStorage.getItem(STORAGE);
+  state = saved ? validateBackup(JSON.parse(saved)) : seed();
+  if (!saved) localStorage.setItem(STORAGE, JSON.stringify(state));
+} catch (error) {
+  state ||= seed();
+  storageError = "No se pudieron cargar o inicializar los datos guardados. Revisa el almacenamiento o restaura un respaldo.";
+}
+let view = "garage";
+let historyFilter = "";
+let dialogContext = "";
+let dialogTrigger;
+let importItems = [];
+let importFailures = [];
+let stravaRequest;
+let toastTimer;
+
+function notify(message) {
+  const notice = $("#notice");
+  notice.textContent = message;
+  notice.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { notice.hidden = true; }, 3900);
+}
+function commit(next) {
+  try {
+    localStorage.setItem(STORAGE, JSON.stringify(next));
+  } catch {
+    throw Error("No hay espacio disponible o el navegador bloqueó el guardado. Exporta un respaldo o usa una foto más pequeña.");
+  }
+  state = next;
+  if (historyFilter && !state.shoes.some(shoe=>shoe.id===historyFilter)) historyFilter="";
+  storageError = "";
+  render();
+}
+function summary(shoe) {
+  const total = state.sessions.reduce((sum,s) => s.shoe === shoe.id ? sum + s.meters : sum, shoe.initial);
+  const percent = total / shoe.limit * 100;
+  const status = percent <= 70 ? ["good","Óptimo"] : percent <= 90 ? ["medium","Desgaste medio"] : ["high","Retiro recomendado"];
+  return {total,percent,remaining:Math.max(0,shoe.limit-total),over:Math.max(0,total-shoe.limit),status};
+}
+function shoeArt(shoe) {
+  if (shoe.photo && photosPattern.test(shoe.photo)) return '<img src="'+shoe.photo+'" alt="Foto de '+escapeHTML(title(shoe))+'">';
+  const color = validColor(shoe.color) ? shoe.color : "#367c72";
+  const upper = {
+    racing:"M21 75Q45 73 66 65L95 50Q111 43 124 54L143 63Q164 62 181 42L198 33Q215 33 220 47L230 74Q235 85 222 90L45 91Q23 90 21 75Z",
+    trail:"M19 76Q43 71 67 65L103 43Q114 39 126 51L141 61Q162 59 179 39L191 30 208 35Q218 35 221 49L231 77Q234 87 219 91L44 93Q22 91 19 76Z",
+    daily:"M18 76Q52 69 72 63L103 46Q114 42 126 52L145 62Q167 61 181 43L198 36Q215 37 220 48L231 78Q232 86 218 90L42 92Q22 90 18 76Z"
+  }[shoe.style] || "";
+  const sole = shoe.style === "racing"
+    ? "M15 80Q27 87 47 87L107 83Q137 87 161 83L225 75Q237 75 239 86L233 98Q210 104 173 104L146 101 109 104 79 101 50 105Q22 105 12 94Z"
+    : "M15 80Q36 89 61 87L119 85 160 84 220 78Q234 76 239 85L234 98Q213 104 181 104L62 105Q26 106 12 95Z";
+  const lugs = shoe.style === "trail"
+    ? '<path d="m25 99 2 6h11l2-5m13 3 2 5h10l2-5m14 0 2 6h11l2-6m15 0 2 6h11l2-6m16 0 2 5h11l2-5m16 0 2 5h11l2-6m16-1 2 5h10l2-7" fill="none" stroke="#343731" stroke-width="2"/>'
+    : '<path d="M25 98q16 6 37 4m110-1q34 1 57-6" fill="none" stroke="#263633" stroke-width="2.5" stroke-linecap="round"/>';
+  return '<svg viewBox="0 15 250 102" role="img" aria-label="Silueta de tenis"><ellipse cx="127" cy="107" rx="104" ry="3" fill="#152523" opacity=".08"/>'+
+    '<path d="'+upper+'" fill="'+color+'" stroke="#273838" stroke-width="1.4"/>'+
+    '<path d="M24 77Q62 76 100 52m33 10q24 11 45-9l21-16m-9 9 12-8 11 6 6 15-14 7-19 2" fill="none" stroke="#fff" stroke-opacity=".54" stroke-width="1.6"/>'+
+    '<path d="M58 77q34-7 59-21l33 13q19 0 41-17-4 12-16 21-18 10-47 5l-16-5q-22 9-54 10z" fill="#fff" fill-opacity=".3"/>'+
+    '<path d="M87 65l12 5m-3-11 13 6m-2-12 13 7m-3-10 13 8" stroke="#fff" stroke-opacity=".91" stroke-width="2" stroke-linecap="round"/>'+
+    '<path d="'+sole+'" fill="#f1f0e8" stroke="#516362" stroke-width="1.15"/>'+
+    '<path d="M21 88q17 9 55 6l75-2q54 1 82-9" fill="none" stroke="'+color+'" stroke-opacity=".45" stroke-width="1.3"/>'+lugs+'</svg>';
+}
+const brand = '<span class="brand-mark">'+icon("brand")+'</span><span class="brand-title">Kilometra</span>';
+$("#desktop-brand").innerHTML = $("#mobile-brand").innerHTML = brand;
+$("#fab").innerHTML = icon("plus");
+$("#today-label").innerHTML = icon("calendar") + escapeHTML(fullDate.format(new Date()).replace(/^./,letter=>letter.toUpperCase()));
+$("#toolbar").innerHTML = actionButton("Importar","files","upload") + actionButton("Registrar sesión","manual","plus","primary top-activity");
+const tabs = [["garage","Rotación","garage"],["progress","Progreso","progress"],["history","Historial","history"],["retired","Retirados","trophy"],["settings","Ajustes","settings"]];
+const contours = '<svg class="contours" viewBox="0 0 500 238" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><path id="route-line" d="M78 265C102 176 224 209 254 149C286 84 302 79 357 77C427 74 445 105 523 52"/></defs><g fill="none" stroke="currentColor" stroke-width=".9">'+
+  Array.from({length:17},(_,i)=>'<use href="#route-line" transform="translate('+((i-7)*9)+','+((i-7)*13)+')"/>').join("")+'</g></svg>';
+
+function navMarkup() {
+  return tabs.map(([key,label,img]) => '<button type="button" class="nav-button" data-view="'+key+'" '+(view===key?'aria-current="page"':"")+'>'+icon(img)+label+'</button>').join("");
+}
+function shoeCard(shoe) {
+  const {total,percent,remaining,over,status:[tone,label]} = summary(shoe);
+  const key = escapeHTML(shoe.id);
+  const foot = over ? km(over)+" km sobre el límite" : km(remaining)+" km restantes";
+  return '<article class="card"><div class="card-head"><div><p class="brand-label">'+escapeHTML(shoe.brand)+'</p><h3>'+escapeHTML(shoe.model)+'</h3>'+
+    (shoe.nickname?'<p class="nickname">'+escapeHTML(shoe.nickname)+'</p>':"")+'</div><button class="icon-button" type="button" aria-label="Ver '+escapeHTML(title(shoe))+'" data-action="details" data-id="'+key+'">'+icon("arrow")+'</button></div>'+
+    '<div class="card-art" style="--art:'+shoe.color+'25">'+shoeArt(shoe)+'</div>'+
+    '<div class="card-metrics"><div class="metrics-top"><p class="mileage">'+km(total)+' <small>km</small></p><span class="pill '+tone+'"><span class="dot"></span>'+label+'</span></div>'+
+    '<div class="track" role="meter" aria-label="Uso de la vida útil" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.min(percent,100)+'" aria-valuetext="'+fixedPercent.format(percent)+'% usado"><div class="fill '+tone+'" style="width:'+Math.min(percent,100)+'%"></div><i class="marker"></i><i class="marker"></i></div>'+
+    '<div class="metrics-foot"><span>'+foot+'</span><span class="mono">'+fixedPercent.format(percent)+'% usado</span></div></div></article>';
+}
+function orderedSessions(sessions = state.sessions) {
+  return [...sessions].reverse().sort((a,b) => b.date.localeCompare(a.date));
+}
+function sessionRow(session, paired = false) {
+  const shoe = state.shoes.find(item=>item.id===session.shoe);
+  const label = paired ? session.terrain : title(shoe);
+  const meta = [displayDate(session.date), ...(!paired?[session.terrain]:[]), sourceNames[session.source]].join(" · ");
+  const img = {Asfalto:"road",Trail:"trail","Cinta/Gimnasio":"gym"}[session.terrain];
+  return '<div class="history-row"><div class="session-main"><span class="session-icon">'+icon(img)+'</span><div><p class="session-title">'+escapeHTML(label)+'</p><p class="session-meta">'+escapeHTML(meta)+'</p>'+
+    (session.notes?'<p class="session-meta">'+escapeHTML(session.notes)+'</p>':"")+'</div></div><span class="session-distance">'+km(session.meters)+' km</span>'+
+    '<button type="button" class="icon-button" data-action="edit-session" data-id="'+escapeHTML(session.id)+'" aria-label="Editar sesión de '+displayDate(session.date)+'">'+icon("edit")+'</button></div>';
+}
+const empty = (message,button="") => '<div class="surface empty"><p>'+message+'</p>'+button+'</div>';
+function garage() {
+  const active = state.shoes.filter(shoe=>!shoe.retired);
+  const retired = state.shoes.length-active.length;
+  const total = active.reduce((sum,shoe)=>sum+summary(shoe).total,0);
+  return '<section class="hero">'+contours+'<h1>Tu rotación</h1><p>Controla los kilómetros y el desgaste de tus tenis.</p><div class="hero-stats">'+
+    '<div class="hero-stat"><span class="stat-label">Km en rotación</span><span class="stat-number">'+km(total)+' <small>km</small></span></div>'+
+    '<div class="hero-stat"><span class="stat-label">Pares activos</span><span class="stat-number stat-count">'+active.length+'</span></div>'+
+    '<div class="hero-stat"><span class="stat-label">Retirados</span><span class="stat-number stat-count">'+retired+'</span></div></div></section>'+
+    '<section class="section"><div class="section-head"><h2>En rotación <span class="count-tag">'+active.length+'</span></h2>'+actionButton("Añadir tenis","shoe","plus")+'</div>'+
+    (active.length?'<div class="cards">'+active.map(shoeCard).join("")+'</div>':empty("Agrega un par de tenis para empezar a registrar su kilometraje."))+'</section>'+
+    '<section class="section"><div class="section-head"><h2>Sesiones recientes</h2><button type="button" class="flat" data-view="history">Ver historial '+icon("arrow")+'</button></div>'+
+    (state.sessions.length?'<div class="surface">'+orderedSessions().slice(0,3).map(s=>sessionRow(s)).join("")+'</div>':empty("Todavía no hay sesiones.",actionButton("Registrar sesión","manual","plus")))+'</section>';
+}
+function historyPage() {
+  const list = orderedSessions(state.sessions.filter(s=>!historyFilter || s.shoe===historyFilter));
+  return '<div class="section-head"><div><h1 class="page-title">Historial</h1><p class="page-copy">'+list.length+' '+(list.length===1?"sesión":"sesiones")+'</p></div></div>'+
+    '<label class="field" style="max-width:320px;margin-bottom:13px">Par de tenis<select id="history-filter" aria-label="Par de tenis"><option value="">Todos los pares</option>'+shoeOptions(state.shoes,historyFilter)+'</select></label>'+
+    (list.length?'<div class="surface">'+list.map(s=>sessionRow(s)).join("")+'</div>':empty("No hay sesiones para mostrar.",actionButton("Registrar sesión","manual","plus")));
+}
+function retiredPage() {
+  const retired = state.shoes.filter(s=>s.retired);
+  const total = retired.reduce((sum,shoe)=>sum+summary(shoe).total,0);
+  return '<div class="section-head"><div><h1 class="page-title">Tenis retirados</h1><p class="page-copy">'+retired.length+' '+(retired.length===1?"par":"pares")+' · '+km(total)+' km acumulados</p></div></div>'+
+    (retired.length?'<div class="cards">'+retired.map(shoeCard).join("")+'</div>':empty("Los tenis retirados aparecerán aquí con todos sus kilómetros e historial."));
+}
+const CHART_DAY = 86400000;
+const chartDate = new Intl.DateTimeFormat("es-CR",{day:"numeric",month:"short",timeZone:"UTC"});
+const progressStorage = STORAGE + ".progress-hidden";
+let hiddenShoes = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem(progressStorage));
+  if (Array.isArray(saved)) hiddenShoes = new Set(saved.filter(value=>typeof value==="string"));
+} catch { /* Selection still works for the current visit. */ }
+
+let progressDay = "";
+
+function chartTime(day) { return Date.parse(day+"T00:00:00Z"); }
+
+function progressSeries() {
+  const daily = new Map(state.shoes.map(shoe=>[shoe.id,new Map()]));
+  for (const session of state.sessions) {
+    const byDay = daily.get(session.shoe);
+    byDay.set(session.date,(byDay.get(session.date) || 0)+session.meters);
+  }
+  const names = new Map();
+  for (const shoe of state.shoes) {
+    const name = title(shoe);
+    names.set(name,(names.get(name) || 0)+1);
+  }
+  const occurrences = new Map();
+  return state.shoes.map(shoe=>{
+    const name = title(shoe);
+    const index = (occurrences.get(name) || 0)+1;
+    occurrences.set(name,index);
+    const detail = shoe.nickname ? shoe.nickname+" · Par "+index : "Par "+index;
+    const label = names.get(name)>1 ? name+" · "+detail : name;
+    let total = shoe.initial;
+    const points = [...daily.get(shoe.id)].sort(([a],[b])=>a.localeCompare(b)).map(([day,meters])=>{
+      total += meters;
+      return {day,meters:total};
+    });
+    return {shoe,label,points,total};
+  });
+}
+
+function progressScale(maxMeters) {
+  const raw = Math.max(250,maxMeters/4);
+  const base = 10 ** Math.floor(Math.log10(raw));
+  const step = [1,2,2.5,5,10].find(size=>size*base>=raw)*base;
+  return Math.max(step,Math.ceil(maxMeters/step)*step);
+}
+
+function progressPage() {
+  return '<div class="progress-page"><div class="progress-heading"><h1 class="page-title" id="progress-heading">Progreso</h1></div>'+
+    (state.shoes.length ? '<div class="progress-toolbar"><button type="button" class="btn" data-action="progress-date" id="progress-date"></button>'+
+    '<button type="button" class="btn" data-action="progress-filter" id="progress-filter"></button></div>'+
+    '<div id="progress-chart" class="progress-card"></div>' :
+    empty("Agrega un par para ver su kilometraje.",actionButton("Añadir tenis","shoe","plus")))+'</div>';
+}
+
+const dialPalette = [
+  ["#78ebd0","#08786c"],["#f8bc7d","#a05b20"],["#aabaff","#4a59a6"],["#f3a8d2","#9b4179"],["#dbe589","#647129"],
+  ["#92d9ff","#217199"],["#f7a199","#a1483a"]
+];
+let dialFocus = "";
+
+function dialPoint(radius,fraction) {
+  const angle = (fraction*270-225)*Math.PI/180;
+  return [160+Math.cos(angle)*radius,139+Math.sin(angle)*radius].map(value=>value.toFixed(2)).join(" ");
+}
+
+function dialRings(shown,selected) {
+  const ringItems = shown.slice(0,5);
+  if (!ringItems.includes(selected)) ringItems[ringItems.length-1] = selected;
+  const reserved = new Set(ringItems.map(item=>item.arc));
+  const assigned = new Set();
+  for (const item of ringItems) {
+    if (assigned.has(item.arc)) {
+      const [arc,ink] = dialPalette.find(([color])=>!reserved.has(color));
+      item.arc = arc;
+      item.ink = ink;
+      reserved.add(arc);
+    }
+    assigned.add(item.arc);
+  }
+  return ringItems;
+}
+
+function dialChart(ringItems,shownCount,selected,scale) {
+  const ticks = Array.from({length:31},(_,index)=>
+    '<path class="dial-scale-mark" d="M'+dialPoint(index%5===0?129:131,index/30)+' L'+dialPoint(135,index/30)+'"/>'
+  ).join("");
+  const rings = ringItems.map((item,index)=>{
+    const {shoe,arc,meters} = item;
+    const radius = 121-index*12;
+    const path = ' d="M'+dialPoint(radius,0)+' A'+radius+' '+radius+' 0 1 1 '+dialPoint(radius,1)+'"';
+    const key = escapeHTML(shoe.id);
+    return '<g class="dial-ring'+(item===selected?' is-selected':'')+'" style="--dial-color:'+arc+'" data-ring="'+key+'">'+
+      '<path class="dial-track"'+path+'/>'+
+      (meters?'<path class="dial-fill" pathLength="100" stroke-dasharray="'+meters/scale*100+' 101"'+path+'/>':'')+
+      '<path class="dial-hit" data-id="'+key+'"'+path+'/></g>';
+  }).join("");
+  const value = km(selected.meters);
+  const range = (shownCount>ringItems.length ? ringItems.length+" de "+shownCount+" pares · " : "")+"0–"+km(scale)+" km";
+  return '<section class="dial-card" aria-labelledby="dial-heading"><h2 id="dial-heading">Kilometraje acumulado</h2>'+
+    '<div class="dial-stage"><svg viewBox="0 0 320 260" aria-hidden="true">'+ticks+rings+'</svg>'+
+    '<div class="dial-center" aria-live="polite" style="--dial-color:'+selected.arc+'"><p class="dial-reading'+(value.length>6?' is-long':'')+'">'+value+' <small>km</small></p><p class="dial-center-name">'+escapeHTML(selected.label)+'</p></div></div>'+
+    '<div class="dial-footer"><span class="dial-range">'+range+'</span><button type="button" class="dial-detail" data-action="progress-detail" data-id="'+escapeHTML(selected.shoe.id)+'">Ver evolución '+icon("arrow")+'</button></div></section>';
+}
+
+function drawProgress() {
+  const chart = $("#progress-chart");
+  if (!chart) return;
+  const all = progressSeries();
+  const day = progressDay || localDay();
+  const shown = all.map((series,index)=>{
+    const [arc,ink] = dialPalette[index % dialPalette.length];
+    return {...series,arc,ink,meters:series.points.findLast(point=>point.day<=day)?.meters ?? series.shoe.initial};
+  }).filter(({shoe})=>!hiddenShoes.has(shoe.id)).sort((a,b)=>b.meters-a.meters || a.label.localeCompare(b.label,"es"));
+  const scale = progressScale(all.reduce((max,series)=>Math.max(max,series.total),0));
+  const dateButton = $("#progress-date");
+  dateButton.innerHTML = icon("calendar")+(day===localDay() ? "Hoy" : escapeHTML(displayDate(day)))+icon("down");
+  dateButton.setAttribute("aria-label","Fecha del gráfico: "+(day===localDay() ? "Hoy" : displayDate(day)));
+  const filterButton = $("#progress-filter");
+  filterButton.innerHTML = icon("filter")+' Pares <span class="progress-count">'+shown.length+'</span>';
+  filterButton.setAttribute("aria-label","Filtrar pares, "+shown.length+" de "+all.length+" visibles");
+  if (!shown.length) {
+    chart.innerHTML = '<p class="surface empty" role="status">Selecciona al menos un par para ver su kilometraje.</p>';
+    return;
+  }
+  const selected = shown.find(item=>item.shoe.id===dialFocus) || shown[0];
+  dialFocus = selected.shoe.id;
+  const rings = dialRings(shown,selected);
+  chart.innerHTML = dialChart(rings,shown.length,selected,scale)+'<ul class="dial-picker" aria-label="Pares y kilometraje">'+shown.map(({shoe,label,ink,meters})=>
+    '<li><button type="button" class="dial-choice" style="--dial-ink:'+ink+'" data-action="dial-focus" data-id="'+escapeHTML(shoe.id)+'" aria-pressed="'+(shoe.id===dialFocus)+'">'+
+    '<span class="dial-swatch" aria-hidden="true"></span><span class="dial-name">'+escapeHTML(label)+'</span><span class="dial-value">'+km(meters)+' <small>km</small></span></button></li>'
+  ).join("")+'</ul>';
+}
+
+function focusDial(key) {
+  if (dialFocus===key) return;
+  const restoreFocus = document.activeElement?.classList.contains("dial-choice");
+  dialFocus = key;
+  drawProgress();
+  if (restoreFocus) {
+    [...document.querySelectorAll(".dial-choice")].find(button=>button.dataset.id===key)?.focus({preventScroll:true});
+  }
+}
+
+function progressFilters() {
+  const series = progressSeries();
+  showSheet("Pares en la gráfica",'<form id="progress-filter-form"><div class="progress-filter-shortcuts"><button type="button" class="flat" id="progress-select-all">Mostrar todos</button>'+
+    '<button type="button" class="flat" id="progress-select-none">Ocultar todos</button></div>'+
+    '<div class="progress-filter-list">'+series.map(({shoe,label})=>
+      '<label class="progress-option"><input type="checkbox" name="shoe" value="'+escapeHTML(shoe.id)+'" aria-label="'+escapeHTML(label)+'" '+(hiddenShoes.has(shoe.id)?"":"checked")+'>'+
+      '<span><strong>'+escapeHTML(label)+'</strong><small>'+(shoe.retired?"Retirado":"En rotación")+'</small></span></label>'
+    ).join("")+'</div>'+submit("Aplicar")+'</form>',"progress-filter");
+  const form = $("#progress-filter-form");
+  const checks = [...form.querySelectorAll('input[type="checkbox"]')];
+  $("#progress-select-all").onclick = ()=>checks.forEach(check=>{check.checked=true;});
+  $("#progress-select-none").onclick = ()=>checks.forEach(check=>{check.checked=false;});
+  form.onsubmit = event=>{
+    event.preventDefault();
+    hiddenShoes = new Set(checks.filter(check=>!check.checked).map(check=>check.value));
+    try { localStorage.setItem(progressStorage,JSON.stringify([...hiddenShoes])); } catch {}
+    drawProgress();
+    dialog.close();
+  };
+}
+
+function progressDateSheet() {
+  const today = localDay();
+  const last = state.sessions.reduce((latest,session)=>session.date>latest?session.date:latest,today);
+  showSheet("Kilometraje por fecha",'<form id="progress-date-form">'+field("Fecha de consulta",'<input name="day" type="date" required max="'+last+'" value="'+(progressDay || today)+'">')+
+    '<div class="row-actions">'+submit("Ver fecha")+'<button type="button" class="btn" id="progress-today">Volver a hoy</button></div></form>',"progress-date");
+  const applyDate = day=>{
+    progressDay = day;
+    drawProgress();
+    dialog.close();
+  };
+  $("#progress-today").onclick = ()=>applyDate("");
+  $("#progress-date-form").onsubmit = event=>{
+    event.preventDefault();
+    const day = new FormData(event.currentTarget).get("day");
+    if (validDay(day) && day<=last) applyDate(day===today ? "" : day);
+  };
+}
+
+function progressDetail(id) {
+  const series = progressSeries().find(item=>item.shoe.id===id);
+  if (!series) return;
+  const {shoe,label,points,total} = series;
+  if (!points.length) {
+    showSheet(escapeHTML(label),'<p class="progress-detail-total">'+km(total)+' <small>km</small></p><p class="hint">Kilometraje inicial · Sin sesiones registradas</p>',"progress-detail");
+    return;
+  }
+  const start = chartTime(points[0].day)-CHART_DAY;
+  const end = Math.max(chartTime(localDay()),chartTime(points.at(-1).day));
+  const scale = progressScale(total);
+  const x = day=>6+(chartTime(day)-start)/(end-start)*308;
+  const y = meters=>98-meters/scale*86;
+  let line = "M6 "+y(shoe.initial);
+  for (const point of points) line += "H"+x(point.day).toFixed(1)+"V"+y(point.meters).toFixed(1);
+  line += "H314";
+  showSheet(escapeHTML(label),'<p class="hint">Evolución del kilometraje</p><p class="progress-detail-total">'+km(total)+' <small>km</small></p>'+
+    '<svg class="progress-timeline" viewBox="0 0 320 106" preserveAspectRatio="none" role="img" aria-label="'+escapeHTML("De "+km(shoe.initial)+" a "+km(total)+" km")+'">'+
+    '<path d="M6 98H314" class="progress-timeline-grid"/><path d="'+line+'" class="progress-timeline-line"/><circle cx="314" cy="'+y(total)+'" r="3.5"/></svg>'+
+    '<div class="progress-scale"><span>'+escapeHTML(chartDate.format(start))+'</span><span>'+escapeHTML(chartDate.format(end))+'</span></div>',"progress-detail");
+}
+
+function settingsPage() {
+  return '<div class="section-head"><h1 class="page-title">Ajustes</h1></div><div class="surface settings"><h2>Actividades</h2><p>Trae tus sesiones de Strava o importa archivos GPX y TCX desde tu dispositivo.</p><div class="actions">'+
+    actionButton("Sincronizar Strava","strava","strava","primary")+actionButton("Importar GPX o TCX","files","upload")+
+    '</div><hr class="settings-divider"><h2>Respaldo</h2><p>El JSON incluye tus pares, sus fotos y las sesiones guardadas. Restaurarlo reemplaza los datos actuales.</p>'+
+    '<div class="actions">'+actionButton("Exportar JSON","export")+actionButton("Restaurar JSON","restore")+'</div>'+
+    (storageError?'<p class="error">'+escapeHTML(storageError)+'</p>':"")+
+    (state.demo?'<hr class="settings-divider"><h2>Datos de ejemplo</h2><p>Quita las sesiones de demostración. Los pares de ejemplo con sesiones propias se conservan.</p><div class="actions">'+actionButton("Quitar ejemplos","clear-demo",null,"danger")+'</div>':"")+'</div>';
+}
+function render() {
+  $("#desktop-nav").innerHTML = $("#mobile-nav").innerHTML = navMarkup();
+  $("#storage-indicator").innerHTML = '<span class="dot"></span> '+(storageError?"Revisar almacenamiento":"Datos en este dispositivo");
+  content.innerHTML = {garage,progress:progressPage,history:historyPage,retired:retiredPage,settings:settingsPage}[view]();
+  if (view==="progress") drawProgress();
+}
+function go(next) {
+  if (next!==view) progressDay="";
+  view = next;
+  render();
+  window.scrollTo(0,0);
+  $("#main").focus({preventScroll:true});
+}
+function formError(message) {
+  const target = $("#form-error",sheet);
+  if (target) { target.textContent = message; target.hidden = false; }
+  else notify(message);
+}
+function showSheet(heading, contents, context) {
+  dialogContext = context;
+  sheet.innerHTML = '<header class="sheet-head"><h2 id="sheet-title">'+heading+'</h2><button type="button" class="icon-button" data-action="close" aria-label="Cerrar">'+icon("close")+'</button></header>'+contents;
+  if (!dialog.open) { dialogTrigger = document.activeElement; dialog.showModal(); }
+  dialog.scrollTop = 0;
+  const focus = $("[data-focus]",sheet) || $("button",sheet);
+  focus?.focus({preventScroll:true});
+}
+const errorBox = '<p id="form-error" class="error" role="alert" hidden></p>';
+const submit = (label) => '<button type="submit" class="btn primary">'+label+'</button>';
+function shoeOptions(shoes,selected="") {
+  return shoes.map(shoe=>'<option value="'+escapeHTML(shoe.id)+'" '+(selected===shoe.id?"selected":"")+'>'+escapeHTML(title(shoe))+(shoe.retired?" (retirado)":"")+'</option>').join("");
+}
+function field(label,markup) {
+  const control = markup.replace(/^<(input|select|textarea)\b/, '<$1 aria-label="'+escapeHTML(label)+'"');
+  return '<label class="field"><span>'+label+'</span>'+control+'</label>';
+}
+function choices(name, options, selected) {
+  return '<div class="choices">'+options.map(([value,label])=>'<label class="choice"><input type="radio" name="'+name+'" value="'+escapeHTML(value)+'" '+(value===selected?"checked":"")+' required><span>'+escapeHTML(label)+'</span></label>').join("")+'</div>';
+}
+function manual(shoeId="", session=null, candidate=null) {
+  const active = state.shoes.filter(s=>!s.retired);
+  const shoes = session ? state.shoes : active;
+  const selected = session?.shoe || (shoes.some(shoe=>shoe.id===shoeId) ? shoeId : shoes[0]?.id);
+  if (!shoes.length) {
+    showSheet("Registrar sesión",'<p class="hint">Agrega o reactiva un par para asignarle actividades.</p><div class="actions">'+actionButton("Añadir tenis","shoe","plus","primary")+'</div>',"empty");
+    return;
+  }
+  const values = session || candidate;
+  showSheet(session?"Editar sesión":candidate?"Revisar actividad":"Registrar sesión",
+    '<form id="activity-form" novalidate><fieldset><legend>Par de tenis</legend>'+choices("shoe",shoes.map(s=>[s.id,title(s)]),selected)+'</fieldset>'+
+    '<div class="fields">'+field("Distancia (km)",'<input class="distance-input" type="text" inputmode="decimal" autocomplete="off" maxlength="14" name="distance" placeholder="0,00" required '+(!values?'data-focus ':"")+'value="'+(values?scaleInput(values.meters):"")+'">')+
+    field("Fecha",'<input type="date" name="date" required value="'+escapeHTML(values ? values.date : localDay())+'">')+'</div>'+
+    '<fieldset><legend>Terreno</legend>'+choices("terrain",terrainNames.map(name=>[name,name]),values?.terrain || "Asfalto")+'</fieldset>'+
+    field("Notas (opcional)",'<textarea name="notes" maxlength="400">'+escapeHTML(values?.notes || "")+'</textarea>')+
+    errorBox+'<div class="row-actions">'+submit(candidate?"Asignar actividad":"Guardar sesión")+
+    (session?actionButton("Eliminar sesión","remove-session",null,"danger"):(candidate?actionButton("Volver","back-import"):""))+'</div></form>',
+    "activity");
+  $("#activity-form").onsubmit = (event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const meters = toMeters(data.get("distance"));
+    const date = data.get("date");
+    if (!isMeters(meters) || !meters || !validDay(date)) return formError("Ingresa una distancia positiva con hasta tres decimales y una fecha válida.");
+    const item = {id:session?.id || id(),shoe:data.get("shoe"),meters,date,terrain:data.get("terrain"),notes:String(data.get("notes")).trim(),source:values?.source || "manual",ref:values?.ref || ""};
+    try {
+      if (!state.shoes.some(s=>s.id===item.shoe && (session || !s.retired))) throw Error("Selecciona un par disponible.");
+      if (candidate && state.sessions.some(s=>s.ref===item.ref)) throw Error("Esta actividad ya fue asignada.");
+      if (session && !state.sessions.some(s=>s.id===session.id)) throw Error("Esta sesión ya no está disponible.");
+      const sessions = session ? state.sessions.map(s=>s.id===session.id?item:s) : [...state.sessions,item];
+      commit({...state,sessions});
+      if (candidate) importSheet(candidate.source==="strava"?"strava":"files",km(meters)+" km asignados.");
+      else dialog.close();
+      notify(km(meters)+" km guardados en "+title(state.shoes.find(s=>s.id===item.shoe))+".");
+    } catch (error) { formError(error.message); }
+  };
+  if (session) $('[data-action="remove-session"]',sheet).onclick = () => {
+    confirmSheet("Eliminar sesión", "Se restarán "+km(session.meters)+" km del par asociado.", "Eliminar sesión", () => {
+      commit({...state,sessions:state.sessions.filter(s=>s.id!==session.id)});
+      dialog.close();
+      notify("Sesión eliminada.");
+    }, () => manual("",session));
+  };
+}
+function confirmSheet(heading,message,label,accept,back,destructive=false) {
+  showSheet(heading,'<p class="hint">'+message+'</p>'+errorBox+'<div class="actions"><button type="button" class="btn '+(destructive?"solid-danger":"primary")+'" id="confirm">'+label+'</button><button type="button" class="btn" id="cancel-confirm">Cancelar</button></div>',"confirm");
+  $("#confirm").onclick = () => { try { accept(); } catch (error) { formError(error.message); } };
+  $("#cancel-confirm").onclick = () => back ? back() : dialog.close();
+}
+function terrainTotals(sessions) {
+  const totals = Object.fromEntries(terrainNames.map(terrain=>[terrain,0]));
+  for (const session of sessions) totals[session.terrain] += session.meters;
+  return '<h3 style="margin:17px 0 7px">Distancia por terreno</h3><div class="terrain-totals">'+
+    terrainNames.map(terrain=>'<div class="terrain-total"><span>'+terrain+'</span><strong>'+km(totals[terrain])+' km</strong></div>').join("")+'</div>';
+}
+function shoeDetails(shoe) {
+  const stats = summary(shoe);
+  const sessions = orderedSessions(state.sessions.filter(s=>s.shoe===shoe.id));
+  showSheet(escapeHTML(title(shoe)),shoeCard(shoe).replace(/<button class="icon-button".*?<\/button>/,"")+
+    '<p class="hint" style="margin-top:9px">Límite de vida útil: '+km(shoe.limit)+' km · Kilometraje inicial: '+km(shoe.initial)+' km.</p>'+
+    (stats.status[0]==="medium"?'<p class="hint">Revisa el estado de la amortiguación.</p>':"")+
+    '<div class="actions">'+actionButton("Editar tenis","shoe","edit","",'data-id="'+escapeHTML(shoe.id)+'"')+
+    (shoe.retired?"":actionButton("Registrar sesión","manual","plus","primary",'data-id="'+escapeHTML(shoe.id)+'"'))+
+    actionButton(shoe.retired?"Reactivar":"Retirar","toggle-retired",null,shoe.retired?"soft":"danger",'data-id="'+escapeHTML(shoe.id)+'"')+'</div>'+
+    '<div class="shoe-delete"><button type="button" class="flat" data-action="delete-shoe" data-id="'+escapeHTML(shoe.id)+'">'+icon("trash")+' Eliminar zapatilla</button></div>'+
+    (sessions.length?terrainTotals(sessions):'')+
+    '<h3 style="margin:17px 0 7px">Historial del par</h3>'+ (sessions.length?'<div class="surface">'+sessions.map(s=>sessionRow(s,true)).join("")+'</div>':'<p class="hint">Todavía no hay sesiones para este par.</p>'),"details");
+}
+async function compressPhoto(file) {
+  if (file.size > 18e6 || (file.type && !/^image\/(jpeg|png|webp|heic|heif|avif)$/i.test(file.type))) throw Error("Selecciona una foto compatible de hasta 18 MB.");
+  const url = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    const scale = Math.min(1,640/Math.max(image.width,image.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1,Math.round(image.width*scale));
+    canvas.height = Math.max(1,Math.round(image.height*scale));
+    const context = canvas.getContext("2d");
+    context.fillStyle = "#ffffff";
+    context.fillRect(0,0,canvas.width,canvas.height);
+    context.drawImage(image,0,0,canvas.width,canvas.height);
+    const photo = canvas.toDataURL("image/jpeg",.78);
+    if (!photosPattern.test(photo) || photo.length>350000) throw Error();
+    return photo;
+  } catch { throw Error("La foto no se pudo abrir. Prueba con una imagen JPG, PNG o WebP."); }
+  finally { URL.revokeObjectURL(url); }
+}
+function shoeEditor(shoe) {
+  let photo = shoe?.photo || "";
+  showSheet(shoe?"Editar tenis":"Añadir tenis",'<form id="shoe-form" novalidate><div class="fields">'+
+    field("Marca",'<input name="brand" placeholder="Nike" maxlength="40" required value="'+escapeHTML(shoe?.brand)+'">')+
+    field("Modelo",'<input name="model" placeholder="Alphafly 3" maxlength="65" required value="'+escapeHTML(shoe?.model)+'">')+'</div>'+
+    field("Apodo o colorway",'<input name="nickname" placeholder="Prototype" maxlength="65" value="'+escapeHTML(shoe?.nickname)+'">')+
+    '<div class="fields">'+field("Límite de vida útil (km)",'<input name="limit" list="limit-presets" inputmode="decimal" maxlength="14" value="'+scaleInput(shoe?.limit ?? 600000)+'" required><datalist id="limit-presets"><option value="600"><option value="800"></datalist>')+
+    field("Kilometraje inicial (km)",'<input name="initial" inputmode="decimal" maxlength="14" value="'+scaleInput(shoe?.initial ?? 0)+'" required>')+'</div>'+
+    '<div class="fields">'+field("Silueta",'<select name="style"><option value="daily">Entrenamiento</option><option value="racing">Competición</option><option value="trail">Trail</option></select>')+
+    field("Color de la silueta",'<input name="color" type="color" value="'+(shoe?.color || "#367c72")+'">')+'</div>'+
+    '<div id="photo-preview" class="photo-preview"></div>'+field("Foto (opcional)",'<input name="photo" type="file" accept="image/*">')+
+    '<button type="button" class="flat" id="no-photo">Usar silueta</button>'+
+    '<fieldset><legend>Estado</legend>'+choices("retired",[["no","En rotación"],["yes","Retirado"]],shoe?.retired?"yes":"no")+'</fieldset>'+
+    errorBox+submit("Guardar tenis")+'</form>',"shoe");
+  const form = $("#shoe-form");
+  const inputs = form.elements;
+  const saveButton = $("button[type=submit]",form);
+  inputs.style.value = shoe?.style || "daily";
+  const preview = () => { $("#photo-preview",form).innerHTML = shoeArt({photo,style:inputs.style.value,color:inputs.color.value,brand:inputs.brand.value,model:inputs.model.value}); };
+  preview();
+  inputs.color.oninput = inputs.style.onchange = preview;
+  let photoRequest = 0;
+  inputs.photo.onchange = async () => {
+    const file = inputs.photo.files[0];
+    if (!file) return;
+    const request = ++photoRequest;
+    saveButton.disabled = true;
+    try {
+      const nextPhoto = await compressPhoto(file);
+      if (request === photoRequest && form.isConnected) { photo = nextPhoto; preview(); $("#form-error",form).hidden = true; }
+    } catch (error) { if (request === photoRequest && form.isConnected) formError(error.message); }
+    finally { if (request === photoRequest) saveButton.disabled = false; }
+  };
+  $("#no-photo").onclick = () => { photoRequest++; photo=""; inputs.photo.value=""; saveButton.disabled=false; $("#form-error",form).hidden=true; preview(); };
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    if (saveButton.disabled) return;
+    const data = new FormData(form);
+    const item = {
+      id:shoe?.id || id(),brand:String(data.get("brand")).trim(),model:String(data.get("model")).trim(),
+      nickname:String(data.get("nickname")).trim(),limit:toMeters(data.get("limit")),initial:toMeters(data.get("initial")),
+      photo, style:data.get("style"),color:data.get("color"),retired:data.get("retired")==="yes"
+    };
+    if (!item.brand || !item.model || !isMeters(item.initial) || !isMeters(item.limit) || !item.limit) return formError("Completa marca, modelo, kilometraje inicial y un límite mayor que cero. Puedes usar hasta tres decimales.");
+    try {
+      if (shoe && !state.shoes.some(s=>s.id===shoe.id)) throw Error("Este par ya no está disponible.");
+      commit({...state,shoes:shoe ? state.shoes.map(s=>s.id===shoe.id?item:s) : [...state.shoes,item]});
+      dialog.close();
+      notify(shoe?"Cambios guardados.":"Par guardado.");
+    } catch (error) { formError(error.message); }
+  };
+}
+const children = (node,name) => [...node.children].filter(child=>child.localName===name);
+const descendants = (node,name) => [...node.getElementsByTagNameNS("*",name)];
+const xmlText = (node,name) => children(node,name)[0]?.textContent.trim() || "";
+const positive = (value) => value !== "" && Number.isFinite(Number(value)) && Number(value)>0;
+function sourceDay(raw, convertTimezone = false) {
+  if (convertTimezone && /^\d{4}-\d{2}-\d{2}T.+(?:Z|[+-]\d{2}:?\d{2})$/i.test(raw || "")) {
+    const date = new Date(raw);
+    if (Number.isFinite(date.getTime())) return localDay(date);
+  }
+  const day = String(raw || "").slice(0,10);
+  return validDay(day) ? day : "";
+}
+function point(node, gpx) {
+  const position = gpx ? node : children(node,"Position")[0];
+  if (!position) return null;
+  const latitude = gpx ? position.getAttribute("lat") : xmlText(position,"LatitudeDegrees");
+  const longitude = gpx ? position.getAttribute("lon") : xmlText(position,"LongitudeDegrees");
+  if (!latitude?.trim() || !longitude?.trim()) return null;
+  const lat = Number(latitude), lon = Number(longitude);
+  return Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat)<=90 && Math.abs(lon)<=180 ? [lat,lon] : null;
+}
+function trackDistance(nodes,gpx) {
+  const radians = Math.PI / 180;
+  let previous = null, meters = 0;
+  for (const node of nodes) {
+    const next = point(node,gpx);
+    if (next && previous) {
+      const [lat,lon] = next;
+      const [prevLat,prevLon] = previous;
+      const a = Math.sin((lat-prevLat)*radians/2)**2 + Math.cos(lat*radians)*Math.cos(prevLat*radians)*Math.sin((lon-prevLon)*radians/2)**2;
+      meters += 12742000*Math.asin(Math.sqrt(Math.min(1,a)));
+    }
+    previous = next;
+  }
+  return meters;
+}
+function tcxLapDistance(lap, previousReading) {
+  const explicit = xmlText(lap,"DistanceMeters");
+  const tracks = children(lap,"Track").map(track=>children(track,"Trackpoint"));
+  const recorded = tracks.flatMap(track=>track.map(p=>xmlText(p,"DistanceMeters")).filter(value=>value!=="" && Number.isFinite(Number(value)) && Number(value)>=0).map(Number));
+  const last = recorded.at(-1) ?? null;
+  const first = recorded[0] ?? 0;
+  const baseline = previousReading !== null && first >= previousReading && last > previousReading ? previousReading : 0;
+  const meters = positive(explicit) ? Number(explicit) :
+    last !== null ? last - baseline : tracks.reduce((sum,track)=>sum+trackDistance(track,false),0);
+  return {meters,last};
+}
+function terrainFromName(value,indoor=false) {
+  if (indoor || /virtual|treadmill|cinta|indoor|gimnasio/i.test(value)) return "Cinta/Gimnasio";
+  return /trail|hike|hiking|sendero|senderismo/i.test(value) ? "Trail" : "Asfalto";
+}
+function signature(text) {
+  let a = 2166136261, b = 3432918353;
+  for (let i=0;i<text.length;i++) {
+    a = Math.imul(a ^ text.charCodeAt(i),16777619);
+    b = Math.imul(b ^ text.charCodeAt(i),2654435761);
+  }
+  return (a>>>0).toString(16).padStart(8,"0")+(b>>>0).toString(16).padStart(8,"0");
+}
+function parseActivity(text,fileName) {
+  const xml = new DOMParser().parseFromString(text,"application/xml");
+  if (xml.querySelector("parsererror")) throw Error("El archivo XML está dañado.");
+  const root = xml.documentElement;
+  const name = fileName.replace(/\.(tcx|gpx)$/i,"");
+  const candidates = [];
+  let source;
+  if (root.localName==="gpx") {
+    source = "gpx";
+    const metadata = children(root,"metadata")[0];
+    const fallbackDate = metadata ? xmlText(metadata,"time") : xmlText(root,"time");
+    for (const track of [...children(root,"trk"),...children(root,"rte")]) {
+      const route = track.localName === "rte";
+      const segments = route ? [children(track,"rtept")] : children(track,"trkseg").map(s=>children(s,"trkpt"));
+      const points = segments.flat();
+      const activityName = xmlText(track,"name") || name;
+      const rawDate = points.map(p=>xmlText(p,"time")).find(Boolean) || fallbackDate;
+      const meters = segments.reduce((sum,segment)=>sum+trackDistance(segment,true),0);
+      const fingerprint = segments.map(segment=>segment.map(p=>[p.getAttribute("lat"),p.getAttribute("lon"),xmlText(p,"time")].join(",")).join(";")).join("|");
+      candidates.push({name:activityName,meters,date:sourceDay(rawDate,true),terrain:terrainFromName(xmlText(track,"type")+" "+activityName),fingerprint:rawDate+"|"+fingerprint});
+    }
+  } else if (root.localName==="TrainingCenterDatabase") {
+    source = "tcx";
+    for (const activity of descendants(root,"Activity")) {
+      const laps = children(activity,"Lap");
+      const rawDate = xmlText(activity,"Id") || laps[0]?.getAttribute("StartTime") || (descendants(activity,"Time")[0]?.textContent || "").trim();
+      let lastReading = null;
+      const lapDistances = laps.map(lap=>{
+        const result = tcxLapDistance(lap,lastReading);
+        lastReading = result.last;
+        return result.meters;
+      });
+      const meters = lapDistances.reduce((sum,distance)=>sum+distance,0);
+      const sport = activity.getAttribute("Sport") || "";
+      const activityName = xmlText(activity,"Notes") || name;
+      const fingerprint = rawDate+"|"+laps.map((lap,index)=>[lap.getAttribute("StartTime"),lapDistances[index]].join(",")).join("|");
+      candidates.push({name:activityName,meters,date:sourceDay(rawDate,true),terrain:terrainFromName(sport+" "+activityName),fingerprint});
+    }
+  } else throw Error("Selecciona un archivo GPX o TCX estándar.");
+  if (!candidates.length) throw Error("El archivo no contiene actividades o recorridos compatibles.");
+  const results = candidates.filter(item=>isMeters(Math.round(item.meters)) && item.meters>=.5).map(item=>({
+    name:item.name.trim().slice(0,180),meters:Math.round(item.meters),date:item.date,
+    terrain:item.terrain,notes:item.name.trim().slice(0,180),source,ref:source+":"+signature(item.fingerprint)
+  }));
+  if (!results.length) throw Error("No se encontró distancia registrada ni un recorrido GPS con distancia calculable.");
+  return {results,skipped:candidates.length-results.length};
+}
+function addCandidates(items) {
+  const seen = new Set(importItems.map(item=>item.ref));
+  importItems.push(...items.filter(item=>!seen.has(item.ref) && seen.add(item.ref)));
+}
+function updateImport(message = "") {
+  const list = $("#import-list");
+  if (!list) return;
+  const activitySource = dialogContext;
+  const items = importItems.filter(item=>activitySource==="strava" ? item.source==="strava" : item.source!=="strava");
+  $("#import-status").textContent = message;
+  const target = $("#import-shoe")?.value || "";
+  const registered = new Set(state.sessions.filter(s=>s.ref).map(s=>s.ref));
+  list.innerHTML = items.map(item => {
+    const assigned = registered.has(item.ref);
+    return '<div class="import-item"><div><p class="session-title">'+escapeHTML(item.name)+'</p><p class="session-meta">'+km(item.meters)+' km · '+(item.date?displayDate(item.date):"Fecha por confirmar")+' · '+escapeHTML(item.terrain)+'</p></div>'+
+      (assigned?'<span class="pill good">Asignada</span>':'<div class="actions" style="margin-top:0;justify-content:flex-end">'+
+      (item.date?'<button type="button" class="btn soft" data-action="assign" data-id="'+escapeHTML(item.ref)+'" '+(target?"":"disabled")+'>Asignar</button>':"")+
+      '<button type="button" class="icon-button" data-action="review" data-id="'+escapeHTML(item.ref)+'" aria-label="Revisar '+escapeHTML(item.name)+'" '+(target?"":"disabled")+'>'+icon("edit")+'</button></div>')+'</div>';
+  }).join("");
+  $("#import-errors").textContent = activitySource==="files" ? importFailures.join(" · ") : "";
+}
+function importSheet(mode,message="",selected="") {
+  const isStrava = mode==="strava";
+  const active = state.shoes.filter(s=>!s.retired);
+  const intro = isStrava ? '<form id="strava-form">'+field("Token de acceso de Strava",'<input type="password" name="token" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Pega tu token de acceso" required>')+
+    '<p class="hint">Usa un token autorizado con <code>activity:read</code> o <code>activity:read_all</code> para sesiones privadas. Se usa solo durante la consulta.</p>'+submit("Buscar actividades")+'</form>' :
+    '<p class="hint">Se lee la distancia registrada del TCX o se calcula desde las coordenadas del GPX. Si falta la fecha, puedes introducirla al revisar la actividad.</p>'+
+    '<button type="button" class="drop w-full" style="width:100%" id="file-drop">'+icon("upload")+' Seleccionar GPX o TCX<small>También puedes arrastrar los archivos aquí.</small></button><input id="track-files" type="file" accept=".gpx,.tcx,application/gpx+xml,application/xml" multiple hidden>';
+  showSheet(isStrava?"Sincronización Strava":"Importar actividades",intro+
+    '<div class="actions">'+(isStrava?actionButton("Usar archivos GPX o TCX","files"):actionButton("Sincronizar Strava","strava","strava"))+'</div>'+
+    '<div style="margin-top:13px">'+field("Asignar actividades a",'<select id="import-shoe" '+(active.length?"":"disabled")+'>'+(active.length?shoeOptions(active,selected):'<option value="">Sin pares activos</option>')+'</select>')+'</div>'+
+    '<p class="hint" id="import-status" role="status" style="margin-top:8px"></p><p class="error" id="import-errors" role="alert"></p>'+errorBox+'<div id="import-list" class="import-list"></div>',mode);
+  $("#import-shoe").onchange = () => updateImport($("#import-status").textContent);
+  updateImport(message);
+  if (isStrava) {
+    $("#strava-form").onsubmit = loadStrava;
+    return;
+  }
+  const drop = $("#file-drop"), input = $("#track-files");
+  drop.onclick = () => input.click();
+  input.onchange = () => { loadFiles([...input.files]); input.value=""; };
+  drop.ondragover = (event) => { event.preventDefault(); drop.classList.add("dragging"); };
+  drop.ondragleave = () => drop.classList.remove("dragging");
+  drop.ondrop = (event) => {
+    event.preventDefault();
+    drop.classList.remove("dragging");
+    loadFiles([...event.dataTransfer.files]);
+  };
+}
+async function loadFiles(files) {
+  if (!files.length) return;
+  const results = await Promise.all(files.map(async file => {
+    try {
+      if (!/\.(gpx|tcx)$/i.test(file.name)) throw Error("Selecciona un archivo GPX o TCX.");
+      if (file.size > 40e6) throw Error("El archivo supera el máximo de 40 MB.");
+      return parseActivity(await file.text(),file.name);
+    } catch (error) { return {failure:file.name+": "+error.message}; }
+  }));
+  const items = results.flatMap(result=>result.results || []);
+  importFailures = results.flatMap((result,index) => result.failure ? [result.failure] : result.skipped ? [files[index].name+": "+result.skipped+" sin distancia calculable"] : []);
+  const before = importItems.length;
+  addCandidates(items);
+  if (dialog.open && dialogContext==="files") updateImport((importItems.length-before)+" actividades preparadas"+(items.length>importItems.length-before?" · Se omitieron copias repetidas.":"."));
+}
+async function loadStrava(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const token = String(new FormData(form).get("token")).trim().replace(/^Bearer\s+/i,"");
+  if (!token || !/^[a-z0-9._~-]+$/i.test(token)) return formError("Pega un token de acceso válido.");
+  stravaRequest?.abort();
+  const request = new AbortController();
+  stravaRequest = request;
+  const timeout = setTimeout(()=>request.abort("timeout"),14000);
+  const submitButton = $("button[type=submit]",form);
+  submitButton.disabled=true;
+  $("#form-error").hidden=true;
+  form.elements.token.value="";
+  updateImport("Consultando tus actividades…");
+  try {
+    const response = await fetch("https://www.strava.com/api/v3/athlete/activities?per_page=50",{
+      headers:{Authorization:"Bearer "+token},credentials:"omit",signal:request.signal
+    });
+    if (response.status===401) throw Error("Strava rechazó el token. Comprueba si venció o si le falta el permiso de lectura.");
+    if (response.status===403) throw Error("Strava denegó el acceso. Revisa los permisos del token.");
+    if (response.status===429) throw Error("Strava alcanzó su límite de consultas. Intenta más tarde.");
+    if (!response.ok) throw Error("Strava devolvió un error ("+response.status+").");
+    const activities = await response.json();
+    if (!Array.isArray(activities)) throw Error("Strava devolvió un formato inesperado.");
+    if (stravaRequest!==request || !form.isConnected || !dialog.open) return;
+    const accepted = ["run","trailrun","virtualrun","walk","hike"];
+    const items = activities.filter(a=>accepted.includes(String(a.sport_type || a.type).toLowerCase()) &&
+      (typeof a.id==="number" || typeof a.id==="string") && isMeters(Math.round(a.distance)) && a.distance>=.5)
+      .map(a=>({name:String(a.name || "Actividad de Strava").slice(0,180),meters:Math.round(a.distance),date:sourceDay(a.start_date_local || a.start_date),
+        terrain:terrainFromName(a.sport_type || a.type,a.trainer),notes:String(a.name || "").slice(0,180),source:"strava",ref:"strava:"+String(a.id).slice(0,60)}));
+    importItems = importItems.filter(item=>item.source!=="strava");
+    addCandidates(items);
+    updateImport(items.length?items.length+" actividades compatibles en las últimas 50.":"No se encontraron carreras, caminatas o sesiones de trail recientes.");
+  } catch (error) {
+    if (stravaRequest!==request || !form.isConnected || !dialog.open || (request.signal.aborted && request.signal.reason!=="timeout")) return;
+    updateImport();
+    formError(request.signal.reason==="timeout"?"Strava tardó demasiado en responder. Intenta de nuevo.":error instanceof TypeError?
+      "No se pudo conectar. Verifica internet o prueba desde una página HTTPS si el navegador bloquea el acceso directo. También puedes importar GPX o TCX.":error.message);
+  } finally {
+    clearTimeout(timeout);
+    if (stravaRequest===request) stravaRequest=undefined;
+    submitButton.disabled=false;
+  }
+}
+function assignCandidate(ref) {
+  const item = importItems.find(entry=>entry.ref===ref);
+  const shoe = state.shoes.find(s=>s.id===$("#import-shoe")?.value && !s.retired);
+  if (!item || !shoe || !item.date) return;
+  try {
+    if (state.sessions.some(s=>s.ref===ref)) return updateImport("Esta actividad ya fue asignada.");
+    commit({...state,sessions:[...state.sessions,{id:id(),shoe:shoe.id,meters:item.meters,date:item.date,terrain:item.terrain,notes:item.notes,source:item.source,ref}]});
+    updateImport(km(item.meters)+" km asignados a "+title(shoe)+".");
+  } catch (error) { formError(error.message); }
+}
+function exportBackup() {
+  const filename = "Kilometra_"+localDay()+".json";
+  const json = JSON.stringify(state,null,2);
+  const url = URL.createObjectURL(new Blob([json],{type:"application/json"}));
+  const link = document.createElement("a");
+  link.href=url;
+  link.download=filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  notify("Respaldo preparado.");
+}
+function restoreBackup() {
+  showSheet("Restaurar respaldo",'<p class="hint">El respaldo reemplazará los pares, fotos y sesiones de este dispositivo.</p><div style="margin-top:10px">'+
+    field("Archivo JSON",'<input id="restore-file" type="file" accept=".json,application/json">')+'</div>'+errorBox,"restore");
+  const input = $("#restore-file");
+  input.onchange = async () => {
+    if (!input.files[0]) return;
+    try {
+      if (input.files[0].size>15e6) throw Error("El respaldo supera el máximo de 15 MB.");
+      const backup = validateBackup(JSON.parse(await input.files[0].text()));
+      if (!input.isConnected || !dialog.open) return;
+      confirmSheet("Restaurar respaldo","Se cargarán "+backup.shoes.length+" pares y "+backup.sessions.length+" sesiones. Se reemplazarán los datos actuales.","Restaurar",() => {
+        commit(backup);
+        if (!state.shoes.some(s=>s.id===historyFilter)) historyFilter="";
+        importItems=[];
+        importFailures=[];
+        render();
+        dialog.close();
+        notify("Respaldo restaurado.");
+      },restoreBackup);
+    } catch (error) {
+      if (input.isConnected && dialog.open) formError(error instanceof SyntaxError ? "El archivo no contiene JSON válido." : error.message);
+    }
+  };
+}
+function deleteShoe(key) {
+  const shoe = state.shoes.find(item=>item.id===key);
+  if (!shoe) return;
+  const count = state.sessions.filter(session=>session.shoe===key).length;
+  const history = count ? " También se eliminarán "+(count===1?"su sesión registrada.":"sus "+count+" sesiones registradas.") : "";
+  confirmSheet("Eliminar zapatilla","Se eliminará "+escapeHTML(title(shoe))+" de forma permanente."+history,"Eliminar definitivamente",()=>{
+    commit({
+      ...state,
+      shoes:state.shoes.filter(item=>item.id!==key),
+      sessions:state.sessions.filter(session=>session.shoe!==key)
+    });
+    hiddenShoes.delete(key);
+    try { localStorage.setItem(progressStorage,JSON.stringify([...hiddenShoes])); } catch {}
+    dialog.close();
+    notify(title(shoe)+" eliminado.");
+  },()=>shoeDetails(shoe),true);
+}
+const itemActions = {
+  "dial-focus":focusDial,
+  "progress-date":progressDateSheet,
+  "progress-filter":progressFilters,
+  "progress-detail":progressDetail,
+  "delete-shoe":deleteShoe,
+  close:()=>dialog.close(),
+  manual:key=>manual(key),
+  shoe:key=>shoeEditor(state.shoes.find(s=>s.id===key)),
+  details:key=>{ const shoe=state.shoes.find(s=>s.id===key); if(shoe) shoeDetails(shoe); },
+  "edit-session":key=>{ const session=state.sessions.find(s=>s.id===key); if(session) manual("",session); },
+  "toggle-retired":key=>{
+    const shoe=state.shoes.find(s=>s.id===key);
+    if(!shoe) return;
+    confirmSheet(shoe.retired?"Reactivar par":"Retirar par",
+      shoe.retired?"El par volverá a estar disponible para asignar sesiones.":"El par pasará a Tenis retirados con su kilometraje e historial.",
+      shoe.retired?"Reactivar":"Retirar",()=>{
+        const next={...shoe,retired:!shoe.retired};
+        commit({...state,shoes:state.shoes.map(s=>s.id===key?next:s)});
+        shoeDetails(next);
+        notify(next.retired?"Par retirado.":"Par en rotación.");
+      },()=>shoeDetails(shoe));
+  },
+  files:()=>importSheet("files"),
+  strava:()=>importSheet("strava"),
+  assign:assignCandidate,
+  review:key=>{
+    const item=importItems.find(entry=>entry.ref===key);
+    if(item) {
+      const shoe=$("#import-shoe").value;
+      const mode=dialogContext;
+      manual(shoe,null,item);
+      const back=$('[data-action="back-import"]',sheet);
+      if(back) back.onclick=()=>importSheet(mode,"",shoe);
+    }
+  },
+  export:exportBackup,
+  restore:restoreBackup,
+  "clear-demo":()=>confirmSheet("Quitar datos de ejemplo","Se quitarán las sesiones de ejemplo y los pares de ejemplo que no tengan sesiones propias.","Quitar ejemplos",()=>{
+    const sample=seed();
+    const demos=new Set(sample.sessions.map(s=>s.id));
+    const sessions=state.sessions.filter(s=>!demos.has(s.id));
+    const shoes=state.shoes.filter(s=>!sample.shoes.some(d=>d.id===s.id) || sessions.some(a=>a.shoe===s.id));
+    commit({...state,demo:false,shoes,sessions});
+    dialog.close();
+    notify("Datos de ejemplo eliminados.");
+  })
+};
+document.addEventListener("click",event => {
+  const ring=event.target.closest(".dial-hit");
+  if (ring) {
+    focusDial(ring.dataset.id);
+    return;
+  }
+  const button=event.target.closest("button");
+  if (!button) return;
+  if (button.dataset.view) go(button.dataset.view);
+  if (Object.hasOwn(itemActions,button.dataset.action)) itemActions[button.dataset.action](button.dataset.id);
+});
+document.addEventListener("change",event => {
+  if (event.target.id==="history-filter") {
+    historyFilter=event.target.value;
+    render();
+    $("#history-filter").focus({preventScroll:true});
+  }
+});
+dialog.addEventListener("close",()=>{
+  stravaRequest?.abort();
+  dialogContext="";
+  sheet.replaceChildren();
+  if (dialogTrigger?.isConnected) dialogTrigger.focus({preventScroll:true});
+  else $("#main").focus({preventScroll:true});
+});
+dialog.addEventListener("click",event=>{
+  if(event.target!==dialog) return;
+  const bounds=dialog.getBoundingClientRect();
+  if(event.clientX<bounds.left || event.clientX>bounds.right || event.clientY<bounds.top || event.clientY>bounds.bottom) dialog.close();
+});
+window.addEventListener("storage",event=>{
+  if (event.key!==STORAGE || !event.newValue) return;
+  try {
+    state=validateBackup(JSON.parse(event.newValue));
+    if (!state.shoes.some(s=>s.id===historyFilter)) historyFilter="";
+    if (dialog.open) dialog.close();
+    render();
+    notify("Se actualizaron los datos desde otra pestaña.");
+  } catch { /* Keep the last valid state. */ }
+});
+const appIcon = 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="105" fill="#102e2e"/><path d="M105 347h78l84-172h56l-84 172h66l66-121h38M105 265h63" stroke="#a4e1d2" stroke-width="25" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>');
+$("#app-icon").href=appIcon;
+$("#touch-icon").href=appIcon;
+if (/^https?:$/.test(location.protocol)) {
+  const start = new URL(location.href);
+  start.hash="";
+  start.search="";
+  const manifest={name:"Kilometra",short_name:"Kilometra",lang:"es",start_url:start.href,scope:new URL(".",start).href,
+    display:"standalone",background_color:"#f6f7f9",theme_color:"#f6f7f9",icons:[{src:appIcon,sizes:"any",type:"image/svg+xml"}]};
+  $("#app-manifest").href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify(manifest));
+}
+render();
+if (storageError) notify(storageError);
+</script>
+</body>
+</html>
